@@ -1,0 +1,72 @@
+<!-- Middle column -->
+<div class="content row" [@fadeInSlide]>
+  @if (messages.length == 0) {
+    <h2 class="text-center mb-4">Willkommen</h2>
+    <p class="text-center">
+      Hallo! 👋 Ich bin dein KI-Shopfloor-Assistent. Egal, ob du ein schnelles Live-Update aus der Halle brauchst oder historische Leistungsdaten analysieren willst – ich helfe dir dabei. Was möchtest du wissen?
+    </p>
+
+    <app-prompt-suggestions
+      [isDisabled]="!backendOnline || waiting"
+      (suggestionClick)="useSuggestion($event)">
+    </app-prompt-suggestions>
+
+    @if(!backendOnline){
+      <div class="system-message error-banner" [@fadeInSlide]>
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+        Backend nicht erreichbar – bitte starte das Backend oder versuche es später erneut.
+      </div>
+    }
+  }
+  @if (messages.length > 0) {
+    <div
+       [ngClass]="[
+      waiting ? 'messages-list-while-response' : 'messages-list']">
+      @for (message of messages; track message) {
+        <app-chat-message [message]="message"></app-chat-message>
+      }
+
+      @if(!backendOnline){
+        <div class="system-message error-banner" [@fadeInSlide]>
+          <i class="fa-solid fa-triangle-exclamation me-2"></i>
+          Backend nicht erreichbar – bitte starte das Backend oder versuche es später erneut.
+        </div>
+      }
+
+      @if (waiting) {
+        <div class="response-loader"
+          [@fadeInSlide]>
+          <i class="fa-solid fa-robot me-5"></i>
+          <div class="loader"></div>
+        </div>
+      }
+    </div>
+  }
+
+  <div [ngClass]="getInputPosition() === 'bottom' ? 'question-input-wrapper' : ''">
+    <div class="question-input" [ngClass]="getInputPosition()">
+      <form class="d-flex align-items-center w-100" (ngSubmit)="onSubmit()" [@fadeInSlide]>
+        <!-- Text field -->
+        <textarea
+          #textInput
+          (input)="auto_grow()"
+          [(ngModel)]="currentMessage"
+          name="message"
+          placeholder="Stelle eine Frage..."
+          required
+          (keydown.enter)="onEnter($event)"
+          [disabled]="!backendOnline || waiting"
+        ></textarea>
+
+        <!-- Button right -->
+        <div class="button-group ms-2">
+          <button class="btn btn-send rounded-circle"
+                  type="submit"
+                  [disabled]="!backendOnline || waiting || !currentMessage.trim()">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="suggestions-grid mt-4">
+  @for (prompt of prompts; track prompt) {
+    <div
+      class="suggestion-card"
+      [class.disabled]="isDisabled"
+      (click)="selectPrompt(prompt)">
+      <i class="fa-regular fa-comment-dots mb-2 text-muted"></i>
+      <p class="mb-0">{{ prompt }}</p>
+    </div>
+  }
+</div>

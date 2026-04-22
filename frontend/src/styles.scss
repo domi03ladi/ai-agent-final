@@ -1,0 +1,11 @@
+@use "bootstrap" as *;
+
+body, html {
+  height: 100%;
+  margin: 0;
+  background-color: #f8f9fa !important;
+}
+
+main {
+  min-height: calc(100vh - 66px);
+}

@@ -1,0 +1,22 @@
+.navbar {
+  background-color: #e9ecef !important;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1030;
+}
+
+.headline {
+  color: #005597;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  @media (max-width: 480px) {
+    width: 100%;
+    text-align: center;
+    margin-top: 0.3rem;
+    justify-content: center;
+  }
+}

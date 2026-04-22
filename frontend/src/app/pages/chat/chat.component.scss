@@ -1,0 +1,177 @@
+textarea {
+  resize: none;
+  overflow-y: scroll;
+  flex: 1;
+  min-height: 28px;
+  height: 28px;
+  max-height: 200px;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  border-right: 1px solid #ccc;
+  padding-right: 0.8rem;
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
+    border-right: 1px solid #ccc;
+  }
+
+  &::placeholder {
+    color: #aaa;
+    font-style: italic;
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 0.1rem;
+  align-items: center;
+}
+
+.btn-mic {
+  color: #504A4B;
+
+  &:hover {
+    background-color: #504A4B;
+    color: #fff;
+  }
+}
+
+.btn-send {
+  color: #015699;
+
+  &:hover {
+    background-color: #015699;
+    color: #fff;
+  }
+
+  &:disabled {
+    border-color: #f9f9f9;
+  }
+
+  &:active {
+    border-color: #f9f9f9;
+  }
+}
+
+.question-input {
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  border-radius: 20px;
+  background-color: #f9f9f9;
+
+  &.middle {
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  &.bottom {
+  }
+}
+
+.messages-list {
+  margin-bottom: 120px;
+  padding: 0;
+}
+
+.messages-list-while-response {
+  margin-bottom: 250px;
+  padding: 0;
+}
+
+.question-input-wrapper {
+  bottom: 0;
+  width: 50%;
+  z-index: 1000;
+  position: fixed;
+  margin: 30px auto auto;
+  background-color: #f8f9fa;
+  padding: 0 0 1.5rem 0;
+  border-top-right-radius: 20px;
+  border-top-left-radius: 20px;
+
+
+  @media (max-width: 1550px) {
+    width: 60%;
+  }
+
+  @media (max-width: 1250px) {
+    width: 70%;
+  }
+
+  @media (max-width: 1000px) {
+    width: 95%;
+  }
+
+}
+
+.content{
+  width: 50%;
+  margin: auto;
+
+  @media (max-width: 1550px) {
+    width: 60%;
+  }
+
+  @media (max-width: 1250px) {
+    width: 70%;
+  }
+
+  @media (max-width: 1000px) {
+    width: 95%;
+  }
+
+}
+
+
+// loading Animation while waiting for bot response
+.loader {
+  width: 15px;
+  height: 15px !important;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: l5 1s infinite linear alternate;
+}
+@keyframes l5 {
+  0%  {box-shadow: 20px 0 #000, -20px 0 #0002;background: #000 }
+  33% {box-shadow: 20px 0 #000, -20px 0 #0002;background: #0002}
+  66% {box-shadow: 20px 0 #0002,-20px 0 #000; background: #0002}
+  100%{box-shadow: 20px 0 #0002,-20px 0 #000; background: #000 }
+}
+
+.response-loader{
+  display: flex;
+  align-items: center;
+  background-color: #CECECE;
+  color: #463E3F;
+  padding: 1rem;
+  border-radius: 15px;
+  max-width: 30%;
+}
+
+.fa-robot{
+  font-size: 2rem;
+}
+
+.system-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0.8rem 1rem;
+  margin: 1rem auto;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  text-align: center;
+  width: fit-content;
+  max-width: 70%;
+}
+
+.error-banner {
+  background-color: #ffe9e9;
+  border: 1px solid #ffb3b3;
+  color: #9b1c1c;
+}

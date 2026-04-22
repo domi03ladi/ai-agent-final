@@ -1,0 +1,26 @@
+# LLM and AI Frameworks
+langchain
+langchain-community
+langgraph
+langchain_openai
+langchain_ollama
+langchain_huggingface
+openai
+
+# Tracing and Environment
+langsmith
+python-dotenv
+
+# Databases and Data Processing
+sqlalchemy
+psycopg2-binary
+pyodbc
+redis
+pandas
+datetime
+
+# Backend and API
+fastapi
+uvicorn
+
+requests
